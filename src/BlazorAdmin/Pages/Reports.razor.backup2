@@ -1,0 +1,138 @@
+@page "/reports"
+
+<PageTitle>Reports - AjuaBank Admin</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2);">
+        <h2>Reports Center <i class="fas fa-chart-bar"></i></h2>
+        <p>Generate and manage system reports</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card" style="cursor: pointer;" @onclick="GenerateDailyReport">
+            <div class="card-header">
+                <div class="card-title">Daily Summary</div>
+                <div class="card-icon icon-primary">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+            </div>
+            <div class="card-value">Ready</div>
+            <div class="card-change">
+                Last run: Today
+            </div>
+        </div>
+        
+        <div class="card" style="cursor: pointer;" @onclick="GenerateWeeklyReport">
+            <div class="card-header">
+                <div class="card-title">Weekly Analytics</div>
+                <div class="card-icon icon-success">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="card-value">Ready</div>
+            <div class="card-change">
+                Last run: 2 days ago
+            </div>
+        </div>
+        
+        <div class="card" style="cursor: pointer;" @onclick="GenerateMonthlyReport">
+            <div class="card-header">
+                <div class="card-title">Monthly Financial</div>
+                <div class="card-icon icon-warning">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+            </div>
+            <div class="card-value">Due</div>
+            <div class="card-change negative">
+                Overdue by 3 days
+            </div>
+        </div>
+        
+        <div class="card" style="cursor: pointer;" @onclick="GenerateFraudReport">
+            <div class="card-header">
+                <div class="card-title">Fraud Analysis</div>
+                <div class="card-icon icon-danger">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+            <div class="card-value">Ready</div>
+            <div class="card-change">
+                Updated today
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-title">Report Templates</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px;">
+            <div class="account-card" style="cursor: pointer;" @onclick="() => UseTemplate("financial")">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-money-check-alt" style="color: #4caf50;"></i>
+                    Financial Summary
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Income, expenses, profits, and financial metrics.
+                </p>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                    <span>PDF, Excel</span>
+                    <span>Monthly</span>
+                </div>
+            </div>
+            
+            <div class="account-card" style="cursor: pointer;" @onclick="() => UseTemplate("transaction")">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exchange-alt" style="color: #2196f3;"></i>
+                    Transaction Analysis
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Transaction volumes, patterns, and trends.
+                </p>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                    <span>PDF, CSV</span>
+                    <span>Daily/Weekly</span>
+                </div>
+            </div>
+            
+            <div class="account-card" style="cursor: pointer;" @onclick="() => UseTemplate("customer")">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-users" style="color: #ff9800;"></i>
+                    Customer Insights
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Customer behavior, segmentation, and demographics.
+                </p>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                    <span>PDF, Excel</span>
+                    <span>Quarterly</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private void GenerateDailyReport()
+    {
+        Console.WriteLine("Generating daily report...");
+    }
+    
+    private void GenerateWeeklyReport()
+    {
+        Console.WriteLine("Generating weekly report...");
+    }
+    
+    private void GenerateMonthlyReport()
+    {
+        Console.WriteLine("Generating monthly report...");
+    }
+    
+    private void GenerateFraudReport()
+    {
+        Console.WriteLine("Generating fraud report...");
+    }
+    
+    private void UseTemplate(string template)
+    {
+        Console.WriteLine($"Using template: {template}");
+    }
+}

@@ -1,0 +1,209 @@
+@page "/"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Dashboard - AjuaBank Admin</PageTitle>
+
+<div class="dashboard">
+    <!-- Stats Overview -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Total Transactions</div>
+                <div class="card-icon icon-primary">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+            </div>
+            <div class="card-value">1,234</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                12% from last month
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Fraud Detected</div>
+                <div class="card-icon icon-danger">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+            <div class="card-value">23</div>
+            <div class="card-change negative">
+                <i class="fas fa-arrow-down"></i>
+                5% from last month
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Active Accounts</div>
+                <div class="card-icon icon-success">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="card-value">456</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                8% from last month
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Total Balance</div>
+                <div class="card-icon icon-warning">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <div class="card-value">$2.4M</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                15% from last month
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts Section -->
+    <div class="table-container">
+        <div class="table-title">Fraud Alerts</div>
+        <div class="alert alert-danger" style="background: #ffebee; color: #c62828; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Attention:</strong> 5 suspicious transactions need immediate review
+        </div>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Transaction</th>
+                    <th>Risk Score</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AL-1001</td>
+                    <td>TXN-789012</td>
+                    <td><span class="badge badge-danger">High (92%)</span></td>
+                    <td>$15,200.00</td>
+                    <td><span class="badge badge-warning">Pending Review</span></td>
+                    <td>2 hours ago</td>
+                    <td><button class="btn btn-primary btn-sm">Review</button></td>
+                </tr>
+                <tr>
+                    <td>AL-1002</td>
+                    <td>TXN-789013</td>
+                    <td><span class="badge badge-danger">High (87%)</span></td>
+                    <td>$8,500.00</td>
+                    <td><span class="badge badge-warning">Pending Review</span></td>
+                    <td>3 hours ago</td>
+                    <td><button class="btn btn-primary btn-sm">Review</button></td>
+                </tr>
+                <tr>
+                    <td>AL-1003</td>
+                    <td>TXN-789014</td>
+                    <td><span class="badge badge-warning">Medium (65%)</span></td>
+                    <td>$3,200.00</td>
+                    <td><span class="badge badge-info">In Progress</span></td>
+                    <td>5 hours ago</td>
+                    <td><button class="btn btn-primary btn-sm">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="table-container">
+        <div class="table-title">Recent Transactions</div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>From Account</th>
+                    <th>To Account</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date & Time</th>
+                    <th>Fraud Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TXN-001</td>
+                    <td>ACC-1001 (John Doe)</td>
+                    <td>ACC-1002 (Jane Smith)</td>
+                    <td>$1,500.00</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                    <td>2025-12-15 14:30</td>
+                    <td><span class="badge badge-success">Low (12%)</span></td>
+                </tr>
+                <tr>
+                    <td>TXN-002</td>
+                    <td>ACC-1003 (Bob Wilson)</td>
+                    <td>ACC-1004 (Alice Brown)</td>
+                    <td>$2,800.00</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>2025-12-15 14:25</td>
+                    <td><span class="badge badge-warning">Medium (45%)</span></td>
+                </tr>
+                <tr>
+                    <td>TXN-003</td>
+                    <td>ACC-1005 (Charlie Green)</td>
+                    <td>ACC-1006 (Diana Blue)</td>
+                    <td>$5,200.00</td>
+                    <td><span class="badge badge-danger">Suspicious</span></td>
+                    <td>2025-12-15 14:20</td>
+                    <td><span class="badge badge-danger">High (92%)</span></td>
+                </tr>
+                <tr>
+                    <td>TXN-004</td>
+                    <td>ACC-1007 (Eve White)</td>
+                    <td>ACC-1008 (Frank Black)</td>
+                    <td>$750.00</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                    <td>2025-12-15 13:45</td>
+                    <td><span class="badge badge-success">Low (8%)</span></td>
+                </tr>
+                <tr>
+                    <td>TXN-005</td>
+                    <td>ACC-1009 (Grace Red)</td>
+                    <td>ACC-1010 (Henry Yellow)</td>
+                    <td>$3,500.00</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td>2025-12-15 13:30</td>
+                    <td><span class="badge badge-warning">Medium (38%)</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="table-container">
+        <div class="table-title">Quick Actions</div>
+        <div class="quick-actions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px 0;">
+            <button class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i>
+                Create New Account
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-file-export"></i>
+                Generate Report
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-cog"></i>
+                System Settings
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-bell"></i>
+                Notification Center
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Component code if needed
+}

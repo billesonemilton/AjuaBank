@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: Password123!
+    ports:
+      - "5432:5432"
+    # Remove volume for now to avoid version conflicts
+    # volumes:
+    #   - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+
+  authservice:
+    build:
+      context: ./src
+      dockerfile: AuthService/Dockerfile
+    ports:
+      - "5002:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  transactionservice:
+    build:
+      context: ./src
+      dockerfile: TransactionService/Dockerfile
+    ports:
+      - "5003:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  frauddetectionservice:
+    build:
+      context: ./src
+      dockerfile: FraudDetectionService/Dockerfile
+    ports:
+      - "5004:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  blazoradmin:
+    build:
+      context: ./src
+      dockerfile: BlazorAdmin/Dockerfile
+    ports:
+      - "5005:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  customerportal:
+    build:
+      context: .
+      dockerfile: src/CustomerPortal/Dockerfile
+    ports:
+      - "5008:80"
+      - "5009:443"
+    depends_on:
+      - apigateway
+      - authservice
+      - transactionservice
+    environment:
+      ApiGateway__BaseUrl: "http://apigateway"
+      ASPNETCORE_ENVIRONMENT: Development

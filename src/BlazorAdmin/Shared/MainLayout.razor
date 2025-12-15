@@ -1,0 +1,92 @@
+@inherits LayoutComponentBase
+
+<div class="app-container">
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+        <div class="navbar-brand">
+            <i class="fas fa-university"></i>
+            <span>AjuaBank Admin</span>
+        </div>
+        <div class="navbar-right">
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin User</span>
+            </div>
+            <button class="btn-logout" @onclick="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <h4>MAIN</h4>
+                    <NavLink href="/" class="menu-item" Match="NavLinkMatch.All">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </NavLink>
+                    <NavLink href="/transactions" class="menu-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                    </NavLink>
+                    <NavLink href="/accounts" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Accounts</span>
+                    </NavLink>
+                </div>
+                
+                <div class="menu-section">
+                    <h4>FRAUD DETECTION</h4>
+                    <NavLink href="/fraud-detection" class="menu-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Fraud Detection</span>
+                    </NavLink>
+                    <NavLink href="/fraud-alerts" class="menu-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Fraud Alerts</span>
+                        <span class="badge badge-danger">5</span>
+                    </NavLink>
+                </div>
+
+                <div class="menu-section">
+                    <h4>REPORTS</h4>
+                    <NavLink href="/reports" class="menu-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </NavLink>
+                    <NavLink href="/analytics" class="menu-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </NavLink>
+                    <NavLink href="/audit-log" class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>Audit Log</span>
+                    </NavLink>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-area">
+            @Body
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2025 AjuaBank - Secure Banking Platform</p>
+        <p class="version">v1.0.0</p>
+    </div>
+</div>
+
+@code {
+    private void Logout()
+    {
+        // Navigation will be implemented with authentication
+        Console.WriteLine("Logging out...");
+    }
+}

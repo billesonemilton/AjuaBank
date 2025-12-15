@@ -1,0 +1,127 @@
+@page "/accounts"
+
+<PageTitle>Accounts - AjuaBank</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #4caf50, #388e3c);">
+        <h2>Your Accounts 💳</h2>
+        <p>Manage all your bank accounts in one place</p>
+    </div>
+
+    <div class="accounts-grid">
+        <div class="account-card">
+            <div class="account-header">
+                <span class="account-type">Premium Savings</span>
+                <span class="account-number">ACC-1001-4832</span>
+            </div>
+            <div class="account-balance">$12,456.78</div>
+            <div style="margin: 20px 0;">
+                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Interest Earned This Year</div>
+                <div style="color: var(--success-color); font-size: 1.2rem; font-weight: 600;">$145.23</div>
+            </div>
+            <div class="account-actions">
+                <button class="btn-account btn-deposit">
+                    <i class="fas fa-history"></i>
+                    Statement
+                </button>
+                <button class="btn-account btn-withdraw">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+                <button class="btn-account btn-transfer">
+                    <i class="fas fa-lock"></i>
+                    Security
+                </button>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="account-header">
+                <span class="account-type">Everyday Checking</span>
+                <span class="account-number">ACC-1002-2197</span>
+            </div>
+            <div class="account-balance">$5,432.10</div>
+            <div style="margin: 20px 0;">
+                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Monthly Transactions</div>
+                <div style="color: var(--accent-color); font-size: 1.2rem; font-weight: 600;">47 transactions</div>
+            </div>
+            <div class="account-actions">
+                <button class="btn-account btn-deposit">
+                    <i class="fas fa-history"></i>
+                    Statement
+                </button>
+                <button class="btn-account btn-withdraw">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+                <button class="btn-account btn-transfer">
+                    <i class="fas fa-lock"></i>
+                    Security
+                </button>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="account-header">
+                <span class="account-type">Investment Account</span>
+                <span class="account-number">ACC-1003-7654</span>
+            </div>
+            <div class="account-balance">$23,789.45</div>
+            <div style="margin: 20px 0;">
+                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Year-to-Date Return</div>
+                <div style="color: var(--success-color); font-size: 1.2rem; font-weight: 600;">+8.7%</div>
+            </div>
+            <div class="account-actions">
+                <button class="btn-account btn-deposit">
+                    <i class="fas fa-chart-line"></i>
+                    Performance
+                </button>
+                <button class="btn-account btn-withdraw">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+                <button class="btn-account btn-transfer">
+                    <i class="fas fa-lock"></i>
+                    Security
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="transfer-form">
+        <h3 class="form-title">
+            <i class="fas fa-plus-circle"></i>
+            Open New Account
+        </h3>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">
+            Choose from our range of banking products designed to meet your financial goals.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="account-card" style="text-align: center; cursor: pointer;">
+                <div class="stat-icon" style="margin: 0 auto 15px auto; background: rgba(76, 175, 80, 0.1); color: var(--success-color);">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <h4>High-Yield Savings</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Earn up to 4.5% APY</p>
+            </div>
+            <div class="account-card" style="text-align: center; cursor: pointer;">
+                <div class="stat-icon" style="margin: 0 auto 15px auto; background: rgba(57, 73, 171, 0.1); color: var(--accent-color);">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h4>Premium Checking</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">No monthly fees</p>
+            </div>
+            <div class="account-card" style="text-align: center; cursor: pointer;">
+                <div class="stat-icon" style="margin: 0 auto 15px auto; background: rgba(255, 152, 0, 0.1); color: var(--warning-color);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Investment Account</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Start with $100</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Component code here
+}

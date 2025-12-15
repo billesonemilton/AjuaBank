@@ -1,0 +1,119 @@
+@page "/transfer"
+
+<PageTitle>Transfer Money - AjuaBank</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #3949ab, #303f9f);">
+        <h2>Transfer Money 💸</h2>
+        <p>Send money quickly and securely</p>
+    </div>
+
+    <div class="transfer-form">
+        <h3 class="form-title">
+            <i class="fas fa-money-bill-wave"></i>
+            New Transfer
+        </h3>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">From Account</label>
+                <select class="form-input">
+                    <option>Savings Account (****4832) - $12,456.78</option>
+                    <option>Checking Account (****2197) - $5,432.10</option>
+                    <option>Investment Account (****7654) - $23,789.45</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">To Account</label>
+                <select class="form-input">
+                    <option>Select recipient...</option>
+                    <option>Jane Smith (****1234)</option>
+                    <option>ABC Corporation (****5678)</option>
+                    <option>External Bank Account</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Amount ($)</label>
+                <input class="form-input" type="number" placeholder="0.00" />
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Transfer Date</label>
+                <input class="form-input" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Description (Optional)</label>
+            <input class="form-input" type="text" placeholder="What's this transfer for?" />
+        </div>
+        
+        <div style="background: rgba(76, 175, 80, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span style="color: var(--text-secondary);">Transfer Fee:</span>
+                <span style="color: var(--success-color); font-weight: 600;">$0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-secondary);">Estimated Delivery:</span>
+                <span style="color: var(--success-color); font-weight: 600;">Instant</span>
+            </div>
+        </div>
+        
+        <button class="btn-submit">
+            <i class="fas fa-paper-plane"></i>
+            Send Transfer Now
+        </button>
+    </div>
+
+    <div class="recent-transactions">
+        <h3>
+            <i class="fas fa-history"></i>
+            Recent Transfers
+        </h3>
+        
+        <div class="transaction-item">
+            <div class="transaction-info">
+                <h4>To: Jane Smith</h4>
+                <p>Transfer • Dec 11, 2025 • Completed</p>
+            </div>
+            <div class="transaction-amount amount-negative">
+                -$500.00
+            </div>
+        </div>
+        
+        <div class="transaction-item">
+            <div class="transaction-info">
+                <h4>From: ABC Corp (Salary)</h4>
+                <p>Deposit • Dec 10, 2025 • Completed</p>
+            </div>
+            <div class="transaction-amount amount-positive">
+                +$3,500.00
+            </div>
+        </div>
+        
+        <div class="transaction-item">
+            <div class="transaction-info">
+                <h4>To: Electric Company</h4>
+                <p>Bill Payment • Dec 9, 2025 • Completed</p>
+            </div>
+            <div class="transaction-amount amount-negative">
+                -$120.50
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn-account btn-transfer" style="width: 200px;">
+                <i class="fas fa-clock"></i>
+                Scheduled Transfers
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Component code here
+}

@@ -1,0 +1,132 @@
+@page "/transactions"
+
+<h1>Transactions</h1>
+
+<p>View and manage all transactions</p>
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Search transactions..." @bind="searchTerm" />
+        </div>
+        <div class="col-md-3">
+            <select class="form-control" @bind="statusFilter">
+                <option value="">All Status</option>
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+                <option value="Suspicious">Suspicious</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="date" class="form-control" @bind="dateFilter" />
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary" @onclick="FilterTransactions">Filter</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>From Account</th>
+                    <th>To Account</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var transaction in filteredTransactions)
+                {
+                    <tr>
+                        <td>@transaction.Id</td>
+                        <td>@transaction.FromAccount</td>
+                        <td>@transaction.ToAccount</td>
+                        <td>@transaction.Amount.ToString("C")</td>
+                        <td>
+                            <span class="badge @GetStatusClass(transaction.Status)">
+                                @transaction.Status
+                            </span>
+                        </td>
+                        <td>@transaction.Date.ToShortDateString()</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" @onclick="() => ViewDetails(transaction.Id)">View</button>
+                            <button class="btn btn-sm btn-warning" @onclick="() => FlagTransaction(transaction.Id)">Flag</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private List<Transaction> transactions = new();
+    private List<Transaction> filteredTransactions = new();
+    private string searchTerm = "";
+    private string statusFilter = "";
+    private DateTime dateFilter = DateTime.Today;
+
+    protected override async Task OnInitializedAsync()
+    { await Task.Delay(1);
+        // Sample data - in real app, fetch from API
+        transactions = new List<Transaction>
+        {
+            new Transaction { Id = "TXN-001", FromAccount = "ACC-1001", ToAccount = "ACC-1002", Amount = 1500.00m, Status = "Completed", Date = DateTime.Now.AddDays(-1) },
+            new Transaction { Id = "TXN-002", FromAccount = "ACC-1003", ToAccount = "ACC-1004", Amount = 2800.00m, Status = "Pending", Date = DateTime.Now.AddDays(-2) },
+            new Transaction { Id = "TXN-003", FromAccount = "ACC-1005", ToAccount = "ACC-1006", Amount = 5200.00m, Status = "Suspicious", Date = DateTime.Now.AddDays(-3) },
+            new Transaction { Id = "TXN-004", FromAccount = "ACC-1007", ToAccount = "ACC-1008", Amount = 1200.00m, Status = "Completed", Date = DateTime.Now.AddDays(-4) },
+            new Transaction { Id = "TXN-005", FromAccount = "ACC-1009", ToAccount = "ACC-1010", Amount = 3500.00m, Status = "Pending", Date = DateTime.Now.AddDays(-5) }
+        };
+
+        filteredTransactions = transactions;
+    }
+
+    private void FilterTransactions()
+    {
+        filteredTransactions = transactions
+            .Where(t => string.IsNullOrEmpty(searchTerm) || 
+                       t.Id.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                       t.FromAccount.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                       t.ToAccount.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+            .Where(t => string.IsNullOrEmpty(statusFilter) || t.Status == statusFilter)
+            .Where(t => dateFilter == DateTime.MinValue || t.Date.Date == dateFilter.Date)
+            .ToList();
+    }
+
+    private string GetStatusClass(string status)
+    {
+        return status switch
+        {
+            "Completed" => "bg-success",
+            "Pending" => "bg-warning",
+            "Suspicious" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    private void ViewDetails(string transactionId)
+    {
+        // Implement view details logic
+        Console.WriteLine($"Viewing details for transaction: {transactionId}");
+    }
+
+    private void FlagTransaction(string transactionId)
+    {
+        // Implement flag transaction logic
+        Console.WriteLine($"Flagging transaction: {transactionId}");
+    }
+
+    public class Transaction
+    {
+        public string Id { get; set; } = "";
+        public string FromAccount { get; set; } = "";
+        public string ToAccount { get; set; } = "";
+        public decimal Amount { get; set; }
+        public string Status { get; set; } = "";
+        public DateTime Date { get; set; }
+    }
+}

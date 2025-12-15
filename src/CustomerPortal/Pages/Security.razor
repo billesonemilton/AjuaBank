@@ -1,0 +1,152 @@
+@page "/security"
+
+<PageTitle>Security - AjuaBank</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #f44336, #d32f2f);">
+        <h2>Security Center 🔒</h2>
+        <p>Protect your account and manage security settings</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-bottom: 30px;">
+        <div class="account-card">
+            <h3 style="color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-shield-alt"></i>
+                Security Status
+            </h3>
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                <div class="stat-icon" style="background: rgba(76, 175, 80, 0.1); color: var(--success-color);">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div>
+                    <h4 style="color: var(--success-color);">Excellent</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">All security features enabled</p>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: var(--text-secondary);">Password Strength:</span>
+                    <span style="color: var(--success-color); font-weight: 600;">Strong</span>
+                </div>
+                <div style="height: 6px; background: var(--light-color); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 95%; height: 100%; background: var(--success-color);"></div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span style="color: var(--text-secondary);">2FA Enabled:</span>
+                <span style="color: var(--success-color); font-weight: 600;">Yes</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span style="color: var(--text-secondary);">Last Login:</span>
+                <span style="color: var(--text-secondary);">Today, 10:30 AM</span>
+            </div>
+        </div>
+        
+        <div class="account-card">
+            <h3 style="color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-bell"></i>
+                Recent Activity
+            </h3>
+            
+            <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="font-weight: 500;">New Login</span>
+                    <span style="color: var(--success-color); font-size: 0.9rem;">Verified</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Chrome • Windows • New York</p>
+                <p style="color: var(--text-secondary); font-size: 0.8rem;">Today, 10:30 AM</p>
+            </div>
+            
+            <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="font-weight: 500;">Password Changed</span>
+                    <span style="color: var(--success-color); font-size: 0.9rem;">You</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Account security update</p>
+                <p style="color: var(--text-secondary); font-size: 0.8rem;">Dec 10, 2025</p>
+            </div>
+            
+            <div>
+                <button class="btn-account btn-transfer" style="width: 100%;">
+                    <i class="fas fa-history"></i>
+                    View Full Activity Log
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="transfer-form">
+        <h3 class="form-title">
+            <i class="fas fa-cog"></i>
+            Security Settings
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div class="account-card">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-key"></i>
+                    Password
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Change your password regularly for better security.
+                </p>
+                <button class="btn-account btn-deposit" style="width: 100%;">
+                    Change Password
+                </button>
+            </div>
+            
+            <div class="account-card">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-mobile-alt"></i>
+                    Two-Factor Authentication
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Add an extra layer of security to your account.
+                </p>
+                <button class="btn-account btn-withdraw" style="width: 100%;">
+                    Manage 2FA
+                </button>
+            </div>
+            
+            <div class="account-card">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-laptop"></i>
+                    Connected Devices
+                </h4>
+                <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                    Manage devices that have access to your account.
+                </p>
+                <button class="btn-account btn-transfer" style="width: 100%;">
+                    View Devices
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="account-card" style="margin-top: 30px; background: rgba(244, 67, 54, 0.05); border: 2px solid rgba(244, 67, 54, 0.2);">
+        <h3 style="color: var(--danger-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-exclamation-triangle"></i>
+            Danger Zone
+        </h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+            These actions are irreversible. Please proceed with caution.
+        </p>
+        <div style="display: flex; gap: 15px;">
+            <button class="btn-account" style="background: var(--warning-color); color: white; flex: 1;">
+                <i class="fas fa-ban"></i>
+                Freeze Account
+            </button>
+            <button class="btn-account" style="background: var(--danger-color); color: white; flex: 1;">
+                <i class="fas fa-trash"></i>
+                Close Account
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Component code here
+}

@@ -1,0 +1,83 @@
+@page "/transactions"
+
+<PageTitle>Transactions - AjuaBank</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #ff9800, #f57c00);">
+        <h2>Transaction History 📊</h2>
+        <p>View and manage all your transactions</p>
+    </div>
+
+    <div class="transfer-form">
+        <h3 class="form-title">
+            <i class="fas fa-filter"></i>
+            Filter Transactions
+        </h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Date Range</label>
+                <select class="form-input">
+                    <option>Last 30 days</option>
+                    <option>Last 3 months</option>
+                    <option>Last 6 months</option>
+                    <option>Custom range</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Transaction Type</label>
+                <select class="form-input">
+                    <option>All types</option>
+                    <option>Deposits</option>
+                    <option>Withdrawals</option>
+                    <option>Transfers</option>
+                    <option>Payments</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount Range</label>
+                <select class="form-input">
+                    <option>Any amount</option>
+                    <option>Under $100</option>
+                    <option>$100 - $500</option>
+                    <option>$500 - $1,000</option>
+                    <option>Over $1,000</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn-submit">
+            <i class="fas fa-search"></i>
+            Apply Filters
+        </button>
+    </div>
+
+    <div class="recent-transactions">
+        <h3>
+            <i class="fas fa-list"></i>
+            All Transactions
+        </h3>
+        
+        <!-- You would iterate through transactions here -->
+        <div class="transaction-item">
+            <div class="transaction-info">
+                <h4>Salary Deposit</h4>
+                <p>From: ABC Corporation • Dec 14, 2025 • 10:30 AM</p>
+            </div>
+            <div class="transaction-amount amount-positive">
+                +$3,500.00
+            </div>
+        </div>
+        
+        <!-- More transactions would go here -->
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn-account btn-transfer" style="width: 200px;">
+                <i class="fas fa-download"></i>
+                Export Statements
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Component code here
+}

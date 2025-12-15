@@ -1,0 +1,122 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: Password123!
+      POSTGRES_USER: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  authservice:
+    build:
+      context: .
+      dockerfile: src/AuthService/Dockerfile
+    ports:
+      - "5002:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=postgres;Database=authdb;Username=postgres;Password=Password123!"
+      Jwt__Key: "super-secret-key-32-chars-long-here!"
+      Jwt__Issuer: "ajua-bank"
+      Jwt__Audience: "ajua-bank"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  transactionservice:
+    build:
+      context: .
+      dockerfile: src/TransactionService/Dockerfile
+    ports:
+      - "5003:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=postgres;Database=transactiondb;Username=postgres;Password=Password123!"
+      RabbitMQ__Host: "rabbitmq"
+      RabbitMQ__Username: "admin"
+      RabbitMQ__Password: "admin123"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  frauddetectionservice:
+    build:
+      context: .
+      dockerfile: src/FraudDetectionService/Dockerfile
+    ports:
+      - "5004:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=postgres;Database=frauddb;Username=postgres;Password=Password123!"
+      RabbitMQ__Host: "rabbitmq"
+      RabbitMQ__Username: "admin"
+      RabbitMQ__Password: "admin123"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80"
+
+  apigateway:
+    build:
+      context: .
+      dockerfile: src/ApiGateway/Dockerfile
+    ports:
+      - "5000:80"
+      - "5001:443"
+    depends_on:
+      - authservice
+      - transactionservice
+      - frauddetectionservice
+    environment:
+      Services__Auth: "http://authservice"
+      Services__Transaction: "http://transactionservice"
+      Services__Fraud: "http://frauddetectionservice"
+      Jwt__Key: "super-secret-key-32-chars-long-here!"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80;https://+:443"
+
+  blazoradmin:
+    build:
+      context: .
+      dockerfile: src/BlazorAdmin/Dockerfile
+    ports:
+      - "5005:80"
+      - "5006:443"
+    depends_on:
+      - apigateway
+    environment:
+      ApiGateway__BaseUrl: "http://apigateway"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:80;https://+:443"
+
+volumes:
+  postgres_data:

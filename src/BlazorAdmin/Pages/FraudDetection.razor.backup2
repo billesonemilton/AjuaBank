@@ -1,0 +1,170 @@
+@page "/fraud-detection"
+
+<PageTitle>Fraud Detection - AjuaBank Admin</PageTitle>
+
+<div class="dashboard">
+    <div class="welcome-section" style="background: linear-gradient(135deg, #f44336, #d32f2f);">
+        <h2>Fraud Detection Center <i class="fas fa-shield-alt"></i></h2>
+        <p>AI-powered fraud detection and prevention system</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Active Alerts</div>
+                <div class="card-icon icon-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+            </div>
+            <div class="card-value">23</div>
+            <div class="card-change negative">
+                <i class="fas fa-arrow-up"></i>
+                5 new today
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Blocked Today</div>
+                <div class="card-icon icon-warning">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+            <div class="card-value">47</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-down"></i>
+                12% reduction
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">AI Accuracy</div>
+                <div class="card-icon icon-success">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+            <div class="card-value">98.7%</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                0.3% improvement
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Avg Response Time</div>
+                <div class="card-icon icon-primary">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            <div class="card-value">2.3s</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-down"></i>
+                0.5s faster
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-title">Active Fraud Alerts</div>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Transaction</th>
+                    <th>Risk Score</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Detected</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>FRAUD-2025-001</td>
+                    <td>
+                        <div>
+                            <div style="font-weight: 500;">TXN-789012</div>
+                            <div style="font-size: 0.8rem; color: #666;">From: ACC-1001 To: ACC-9999</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 60px; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden;">
+                                <div style="width: 95%; height: 100%; background: #f44336;"></div>
+                            </div>
+                            <span style="color: #f44336; font-weight: 600;">95%</span>
+                        </div>
+                    </td>
+                    <td style="font-weight: 600;">$15,200.00</td>
+                    <td><span class="badge badge-danger">Unusual Location</span></td>
+                    <td>2 hours ago</td>
+                    <td><span class="badge badge-warning">Pending Review</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" @onclick="() => ReviewAlert("FRAUD-2025-001")">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="btn btn-sm btn-success" @onclick="() => ApproveTransaction("FRAUD-2025-001")">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => BlockTransaction("FRAUD-2025-001")">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>FRAUD-2025-002</td>
+                    <td>
+                        <div>
+                            <div style="font-weight: 500;">TXN-789013</div>
+                            <div style="font-size: 0.8rem; color: #666;">From: ACC-1003 To: Unknown</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 60px; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden;">
+                                <div style="width: 87%; height: 100%; background: #f44336;"></div>
+                            </div>
+                            <span style="color: #f44336; font-weight: 600;">87%</span>
+                        </div>
+                    </td>
+                    <td style="font-weight: 600;">$8,500.00</td>
+                    <td><span class="badge badge-danger">Amount Spike</span></td>
+                    <td>3 hours ago</td>
+                    <td><span class="badge badge-warning">Pending Review</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="btn btn-sm btn-success">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private void ReviewAlert(string alertId)
+    {
+        Console.WriteLine($"Reviewing alert: {alertId}");
+    }
+    
+    private void ApproveTransaction(string alertId)
+    {
+        Console.WriteLine($"Approving transaction for alert: {alertId}");
+    }
+    
+    private void BlockTransaction(string alertId)
+    {
+        Console.WriteLine($"Blocking transaction for alert: {alertId}");
+    }
+}

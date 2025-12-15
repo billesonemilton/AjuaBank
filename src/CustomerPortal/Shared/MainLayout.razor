@@ -1,0 +1,53 @@
+@inherits LayoutComponentBase
+
+<div class="customer-app">
+    <header class="customer-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <h1>AjuaBank</h1>
+                </div>
+                <nav class="main-nav">
+                    <NavLink href="/" class="nav-item" Match="NavLinkMatch.All">Dashboard</NavLink>
+                    <NavLink href="/accounts" class="nav-item">Accounts</NavLink>
+                    <NavLink href="/transfer" class="nav-item">Transfer</NavLink>
+                    <NavLink href="/transactions" class="nav-item">Transactions</NavLink>
+                    <NavLink href="/security" class="nav-item">Security</NavLink>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>John Doe</span>
+                    </div>
+                    <button class="btn-logout" @onclick="Logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="customer-main">
+        <div class="container">
+            @Body
+        </div>
+    </main>
+
+    <footer class="customer-footer">
+        <div class="container">
+            <p>© 2025 AjuaBank. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Security</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+@code {
+    private void Logout()
+    {
+        // Implement logout logic
+    }
+}

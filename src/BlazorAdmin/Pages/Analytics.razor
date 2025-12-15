@@ -1,0 +1,287 @@
+@page "/analytics"
+
+<PageTitle>Analytics - AjuaBank Admin</PageTitle>
+
+<div class="dashboard">
+    <!-- Header -->
+    <div class="welcome-section" style="background: linear-gradient(135deg, #4caf50, #388e3c);">
+        <h2>Analytics Dashboard <i class="fas fa-chart-line"></i></h2>
+        <p>Data-driven insights and performance metrics</p>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Total Transactions</div>
+                <div class="card-icon icon-primary">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+            </div>
+            <div class="card-value">12,847</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                15% this month
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Total Volume</div>
+                <div class="card-icon icon-success">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            <div class="card-value">$8.2M</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                22% growth
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Avg. Transaction</div>
+                <div class="card-icon icon-warning">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+            </div>
+            <div class="card-value">$638</div>
+            <div class="card-change negative">
+                <i class="fas fa-arrow-down"></i>
+                5% decrease
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Success Rate</div>
+                <div class="card-icon icon-info">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            <div class="card-value">99.7%</div>
+            <div class="card-change positive">
+                <i class="fas fa-arrow-up"></i>
+                0.1% improvement
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 25px; margin-bottom: 30px;">
+        <!-- Transaction Volume Chart -->
+        <div class="table-container">
+            <div class="table-title">Transaction Volume (Last 30 Days)</div>
+            <div style="height: 300px; padding: 20px;">
+                <!-- This would be a chart in real app -->
+                <div style="display: flex; align-items: flex-end; height: 200px; gap: 15px; margin-top: 40px;">
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 40%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 60%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 80%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 100%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 70%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 90%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: linear-gradient(to top, #2196f3, #64b5f6); height: 50%; border-radius: 4px;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fraud Detection Chart -->
+        <div class="table-container">
+            <div class="table-title">Fraud Detection Performance</div>
+            <div style="height: 300px; padding: 20px;">
+                <!-- This would be a chart in real app -->
+                <div style="display: flex; align-items: flex-end; height: 200px; gap: 20px; margin-top: 40px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <div style="width: 30px; background: linear-gradient(to top, #f44336, #ef9a9a); height: 100%; border-radius: 4px;"></div>
+                        <div style="margin-top: 10px; color: #666;">True Positives</div>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <div style="width: 30px; background: linear-gradient(to top, #4caf50, #a5d6a7); height: 80%; border-radius: 4px;"></div>
+                        <div style="margin-top: 10px; color: #666;">Blocked</div>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <div style="width: 30px; background: linear-gradient(to top, #ff9800, #ffcc80); height: 30%; border-radius: 4px;"></div>
+                        <div style="margin-top: 10px; color: #666;">False Positives</div>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <div style="width: 30px; background: linear-gradient(to top, #9c27b0, #ce93d8); height: 95%; border-radius: 4px;"></div>
+                        <div style="margin-top: 10px; color: #666;">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Period Selector -->
+    <div class="table-container" style="margin-bottom: 25px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="table-title">Performance Overview</div>
+            <div style="display: flex; gap: 10px;">
+                <select class="form-control" style="width: 150px;">
+                    <option>Last 7 days</option>
+                    <option selected>Last 30 days</option>
+                    <option>Last 90 days</option>
+                    <option>Last year</option>
+                </select>
+                <button class="btn btn-primary">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
+        <div class="account-card">
+            <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                <i class="fas fa-user-clock"></i>
+                Peak Usage Times
+            </h4>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span>10:00 AM - 12:00 PM</span>
+                    <span style="color: #2196f3; font-weight: 600;">32%</span>
+                </li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span>2:00 PM - 4:00 PM</span>
+                    <span style="color: #2196f3; font-weight: 600;">28%</span>
+                </li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span>7:00 PM - 9:00 PM</span>
+                    <span style="color: #2196f3; font-weight: 600;">18%</span>
+                </li>
+                <li style="padding: 8px 0; display: flex; justify-content: space-between;">
+                    <span>Other Times</span>
+                    <span style="color: #666; font-weight: 600;">22%</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="account-card">
+            <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                <i class="fas fa-mobile-alt"></i>
+                Platform Distribution
+            </h4>
+            <div style="margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Mobile App</span>
+                    <span style="color: #4caf50; font-weight: 600;">58%</span>
+                </div>
+                <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                    <div style="width: 58%; height: 100%; background: #4caf50;"></div>
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Web Browser</span>
+                    <span style="color: #2196f3; font-weight: 600;">32%</span>
+                </div>
+                <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                    <div style="width: 32%; height: 100%; background: #2196f3;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>ATM/Branch</span>
+                    <span style="color: #ff9800; font-weight: 600;">10%</span>
+                </div>
+                <div style="height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;">
+                    <div style="width: 10%; height: 100%; background: #ff9800;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="account-card">
+            <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                <i class="fas fa-globe"></i>
+                Geographic Distribution
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="text-align: center; padding: 12px; background: #e3f2fd; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: #1976d2;">42%</div>
+                    <div style="font-size: 0.8rem; color: #666;">North America</div>
+                </div>
+                <div style="text-align: center; padding: 12px; background: #f3e5f5; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: #7b1fa2;">28%</div>
+                    <div style="font-size: 0.8rem; color: #666;">Europe</div>
+                </div>
+                <div style="text-align: center; padding: 12px; background: #e8f5e9; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: #388e3c;">18%</div>
+                    <div style="font-size: 0.8rem; color: #666;">Asia</div>
+                </div>
+                <div style="text-align: center; padding: 12px; background: #fff3e0; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: #f57c00;">12%</div>
+                    <div style="font-size: 0.8rem; color: #666;">Other</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <div class="table-title">Detailed Metrics</div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Current</th>
+                    <th>Previous</th>
+                    <th>Change</th>
+                    <th>Trend</th>
+                    <th>Target</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Transaction Success Rate</td>
+                    <td>99.7%</td>
+                    <td>99.6%</td>
+                    <td><span style="color: #4caf50;">+0.1%</span></td>
+                    <td><i class="fas fa-arrow-up" style="color: #4caf50;"></i></td>
+                    <td>99.5%</td>
+                </tr>
+                <tr>
+                    <td>Average Response Time</td>
+                    <td>142ms</td>
+                    <td>156ms</td>
+                    <td><span style="color: #4caf50;">-14ms</span></td>
+                    <td><i class="fas fa-arrow-down" style="color: #4caf50;"></i></td>
+                    <td>200ms</td>
+                </tr>
+                <tr>
+                    <td>Customer Satisfaction</td>
+                    <td>4.7/5</td>
+                    <td>4.6/5</td>
+                    <td><span style="color: #4caf50;">+0.1</span></td>
+                    <td><i class="fas fa-arrow-up" style="color: #4caf50;"></i></td>
+                    <td>4.5/5</td>
+                </tr>
+                <tr>
+                    <td>Fraud Detection Accuracy</td>
+                    <td>98.7%</td>
+                    <td>98.4%</td>
+                    <td><span style="color: #4caf50;">+0.3%</span></td>
+                    <td><i class="fas fa-arrow-up" style="color: #4caf50;"></i></td>
+                    <td>98.0%</td>
+                </tr>
+                <tr>
+                    <td>System Uptime</td>
+                    <td>99.9%</td>
+                    <td>99.8%</td>
+                    <td><span style="color: #4caf50;">+0.1%</span></td>
+                    <td><i class="fas fa-arrow-up" style="color: #4caf50;"></i></td>
+                    <td>99.5%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    // Analytics code would go here
+}
